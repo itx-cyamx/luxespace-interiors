@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURELLE | Luxury Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:white;font-family:Georgia,serif;overflow:hidden}
+header{position:absolute;z-index:5;top:0;width:100%;padding:25px 6%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#0007,transparent)}
+.logo{font-size:19px;letter-spacing:5px}
+nav{display:flex;gap:22px}
+nav span{font:10px Arial;letter-spacing:2px}
+.stage{height:100svh;width:100%;position:relative;overflow:hidden}
+.frame{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}
+.frame.active{opacity:1}
+.frame img{height:100%;width:100%;object-fit:cover;transform:scale(1.2);animation:zoomout 7s linear forwards}
+@keyframes zoomout{from{transform:scale(1.2)}to{transform:scale(1)}}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 48%,#0003)}
+.caption{position:absolute;z-index:2;bottom:12%;left:8%;max-width:330px}
+.caption small{font:10px Arial;letter-spacing:4px;color:#e6cfaa}
+.caption h1{font-size:clamp(23px,4vw,38px);font-weight:400;margin:12px 0}
+.caption p{font:12px Arial;line-height:1.7;color:#eee}
+.counter{position:absolute;z-index:3;right:7%;bottom:12%;font:11px Arial;letter-spacing:3px}
+.progress{position:absolute;z-index:4;bottom:0;left:0;height:2px;background:#d7bd91;width:0}
+@media(max-width:600px){
+ header{padding:20px 5%}
+ .logo{font-size:15px}
+ nav{gap:10px}
+ nav span{font-size:8px;letter-spacing:1px}
+ .caption{left:7%;bottom:13%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AURELLE</div>
+ <nav><span>HOTEL</span><span>DINING</span><span>EXPERIENCE</span></nav>
+</header>
+
+<div class="stage" id="stage"></div>
+<div class="progress" id="progress"></div>
+
+<script>
+const scenes=[
+ ["WELCOME TO AURELLE","A different kind of escape.","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90"],
+ ["THE GRAND LOBBY","An arrival worth remembering.","https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=90"],
+ ["LUXURY ROOMS","Comfort in every detail.","https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2000&q=90"],
+ ["PRIVATE BATHROOMS","Your own moment of calm.","https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=2000&q=90"],
+ ["FINE DINING","An experience for every sense.","https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=90"],
+ ["THE RESTAURANT","Good food. Good company.","https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=90"],
+ ["SWIMMING POOL","A refreshing escape.","https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=2000&q=90"],
+ ["THE SPA","Slow down and unwind.","https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=90"],
+ ["FITNESS STUDIO","Feel your best.","https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90"],
+ ["BANQUET & EVENTS","Make every occasion special.","https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2000&q=90"],
+ ["ROOFTOP","A beautiful view to end the day.","https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=2000&q=90"]
+];
+
+const stage=document.getElementById("stage");
+const progress=document.getElementById("progress");
+let current=0;
+const duration=7000;
+
+scenes.forEach((s,i)=>{
+ const frame=document.createElement("div");
+ frame.className="frame"+(i===0?" active":"");
+ frame.innerHTML=`<img src="${s[2]}" alt="${s[0]}">
+ <div class="caption"><small>AURELLE · LUXURY RESORT</small>
+ <h1>${s[0]}</h1><p>${s[1]}</p></div>`;
+ stage.appendChild(frame);
+});
+
+const frames=[...document.querySelectorAll(".frame")];
+
+function play(){
+ frames[current].classList.remove("active");
+ current=(current+1)%frames.length;
+ const img=frames[current].querySelector("img");
+ img.style.animation="none";
+ void img.offsetWidth;
+ img.style.animation="zoomout 7s linear forwards";
+ frames[current].classList.add("active");
+ progress.style.transition="none";
+ progress.style.width="0";
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  progress.style.transition=`width ${duration}ms linear`;
+  progress.style.width="100%";
+ }));
+}
+progress.style.transition=`width ${duration}ms linear`;
+requestAnimationFrame(()=>progress.style.width="100%");
+setInterval(play,duration);
+</script>
+</body>
+</html>
